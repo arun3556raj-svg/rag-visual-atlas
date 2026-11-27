@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Visual Atlas — From Naive RAG to 2026 Modern Architectures</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#intro" class="brand">
+        <span class="brand-mark">R</span>
+        <span>RAG Visual Atlas <span style="font-weight:500;color:var(--text-dim);font-size:12px;">2026 Edition</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#intro" class="nav-link">1. Introduction</a>
+        <a href="#dataset" class="nav-link">2. Simple Dataset</a>
+        <a href="#explorer" class="nav-link">3. 12 RAG Workflows</a>
+        <a href="#showdown" class="nav-link">4. Side-by-Side</a>
+        <a href="#distinctions" class="nav-link">5. Distinctions</a>
+        <a href="#roadmap" class="nav-link">6. Roadmap</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Toggle Light/Dark Theme">
+          ☾ Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================
+         SECTION 1: PROPER INTRODUCTION
+         ================================================================ -->
+    <section id="intro" class="section" style="padding-top:28px;">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">01 · Proper Introduction</span>
+          <h1>See Every Type of <span class="hero-gradient">RAG</span> Work on One Simple Dataset</h1>
+          <p class="section-desc">
+            Theory fades fast when every method is explained in isolation. This visual atlas runs all
+            <strong>12 classic &amp; modern (2025–2026) RAG architectures</strong> against one tiny
+            <strong>6-document coffee company dataset</strong> so you can literally watch where each method wins, fails, or hallucinates.
+          </p>
+          <ul class="hero-bullets">
+            <li><span class="bullet-dot">1</span><span><strong>The Core Problem:</strong> An LLM's parametric memory is frozen at training time — it cannot see your private docs, updated safety recalls, or exact product codes.</span></li>
+            <li><span class="bullet-dot">2</span><span><strong>What RAG Does:</strong> Instead of retraining weights, RAG fetches relevant external evidence at runtime and grounds the prompt before generating.</span></li>
+            <li><span class="bullet-dot">3</span><span><strong>Why "Naive RAG" Breaks:</strong> Simply slicing text and picking top-K cosine vectors fails on exact SKUs, multi-hop chains, charts, missing facts, and corpus-wide themes.</span></li>
+            <li><span class="bullet-dot">4</span><span><strong>The 2026 Reality:</strong> Modern RAG spans Hybrid Rerankers, GraphRAG, Self-Correcting gates (CRAG), Vision-first ColPali, KV-Cache CAG, and RL-trained Agentic Search-R1 over MCP.</span></li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#explorer" class="btn btn-primary">Explore 12 Workflows →</a>
+            <a href="#showdown" class="btn">Compare Side-by-Side</a>
+          </div>
+        </div>
+
+        <!-- Interactive Intro Visual Card -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <strong style="font-size:14px;">The Mental Model</strong>
+            <div class="toggle-tabs" role="tablist">
+              <button class="toggle-tab active" data-intro-mode="metaphor" type="button">Exam Metaphor</button>
+              <button class="toggle-tab" data-intro-mode="anatomy" type="button">2-Half Pipeline</button>
+            </div>
+          </div>
+          <div id="intro-visual-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: THE UNIFIED SIMPLE DATASET
+         ================================================================ -->
+    <section id="dataset" class="section">
+      <div class="section-header">
+        <span class="eyebrow">02 · The Unified Lab Bench</span>
+        <h2 class="section-title">One Tiny 6-Document Corpus: NovaBrew Espresso Co.</h2>
+        <p class="section-desc">
+          Read all 6 micro-records below in 20 seconds. Each document was deliberately crafted with a realistic trap (orphan headings, 3-hop chains, missing web facts, visual charts) so you can <strong>spot the exact difference</strong> between RAG methods.
+        </p>
+      </div>
+
+      <!-- Interactive Query Target Highlighter -->
+      <div class="card-subtle" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+          <strong style="font-size:13px;">Click a Benchmark Query to highlight which documents hold the answer:</strong>
+          <span id="dataset-query-badge" class="pill pill-blue">Precision Lookup</span>
+        </div>
+        <div id="dataset-query-strip" class="query-strip"></div>
+        <div id="dataset-query-callout" style="font-size:13.5px;color:var(--text-muted);display:grid;gap:6px;"></div>
+      </div>
+
+      <!-- 6 Micro-Doc Cards -->
+      <div id="dataset-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: INTERACTIVE WORKFLOW EXPLORER (12 PARADIGMS)
+         ================================================================ -->
+    <section id="explorer" class="section">
+      <div class="section-header">
+        <span class="eyebrow">03 · Interactive Workflow Atlas</span>
+        <h2 class="section-title">How Every RAG Method Works — Step by Step</h2>
+        <p class="section-desc">
+          Pick any of the <strong>12 RAG methods</strong> on the left and any <strong>NovaBrew query</strong> at the top. Click through the pipeline steps (or press Auto-Play) to trace the data flow visually.
+        </p>
+      </div>
+
+      <div class="explorer-shell">
+        <!-- Left Sidebar -->
+        <aside id="paradigm-sidebar" class="paradigm-sidebar" aria-label="RAG Paradigms"></aside>
+
+        <!-- Right Interactive Stage -->
+        <div style="display:grid;gap:16px;">
+          <!-- Query Selector Bar -->
+          <div class="card" style="padding:14px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);">Test Query Running Through Pipeline</span>
+              <span id="explorer-active-question" style="font-size:13.5px;font-weight:700;color:var(--text);"></span>
+            </div>
+            <div id="explorer-query-strip" class="query-strip" style="margin-bottom:0;"></div>
+          </div>
+
+          <!-- Active Paradigm Header + SVG Workflow -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <span id="exp-era" class="pill pill-blue"></span>
+                  <span id="exp-latency" class="pill" style="background:var(--surface-subtle);color:var(--text-muted);"></span>
+                  <span id="exp-cost" class="pill" style="background:var(--surface-subtle);color:var(--text-muted);"></span>
+                </div>
+                <h3 id="exp-title" style="margin:0 0 4px;font-size:23px;font-weight:800;letter-spacing:-0.02em;"></h3>
+                <p id="exp-oneliner" style="margin:0;color:var(--text-muted);font-size:14px;max-width:740px;"></p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button id="step-prev" class="btn btn-sm" type="button">← Prev</button>
+                <button id="step-play" class="btn btn-primary btn-sm" type="button">▶ Auto-Play</button>
+                <button id="step-next" class="btn btn-sm" type="button">Next →</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Architecture SVG -->
+            <div id="diagram-frame" class="diagram-frame"></div>
+
+            <!-- 4 Clickable Pipeline Steps -->
+            <div id="step-strip" class="step-strip"></div>
+          </div>
+
+          <!-- Live Trace on Selected Query -->
+          <div class="card" id="trace-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);">Live NovaBrew Simulation Trace</span>
+                <h4 id="trace-query-text" style="margin:2px 0 0;font-size:15.5px;"></h4>
+              </div>
+              <span id="trace-verdict-pill" class="pill"></span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="card-subtle">
+                <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);">Retrieved / Activated Evidence</strong>
+                <div id="trace-evidence" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+              </div>
+              <div class="card-subtle">
+                <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);">Execution Log</strong>
+                <ul id="trace-log" class="clean-list" style="margin-top:6px;"></ul>
+              </div>
+            </div>
+
+            <div style="border-radius:11px;padding:12px 14px;border:1px solid var(--border);background:var(--surface-subtle);">
+              <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);">Simulated Final Output</strong>
+              <p id="trace-output" style="margin:5px 0 0;font-size:14px;font-weight:600;"></p>
+            </div>
+          </div>
+
+          <!-- Bullet Breakdown: Mechanics / Solves / Fails / Stack -->
+          <div class="grid-2">
+            <div class="card">
+              <strong style="font-size:13.5px;color:var(--primary);">How It Works (Core Mechanism)</strong>
+              <ul id="exp-mechanics" class="clean-list"></ul>
+              <div style="margin-top:14px;">
+                <strong style="font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Typical Stack / Tools</strong>
+                <div id="exp-stack" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong style="font-size:13.5px;color:var(--success);">What Problems It Solves</strong>
+              <ul id="exp-solves" class="clean-list"></ul>
+              <div style="margin-top:16px;">
+                <strong style="font-size:13.5px;color:var(--danger);">Where It Still Breaks (Bottlenecks)</strong>
+                <ul id="exp-fails" class="clean-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: HEAD-TO-HEAD SIDE-BY-SIDE SHOWDOWN
+         ================================================================ -->
+    <section id="showdown" class="section">
+      <div class="section-header">
+        <span class="eyebrow">04 · Head-to-Head Showdown</span>
+        <h2 class="section-title">Same Query, Four Different RAG Brains</h2>
+        <p class="section-desc">
+          Choose any NovaBrew query below (or switch the 4 columns) to directly compare what gets retrieved, missed, or hallucinated at the exact same moment.
+        </p>
+      </div>
+
+      <div class="card-subtle" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <strong style="font-size:13px;">Select Showdown Query:</strong>
+          <button id="showdown-auto-btn" class="btn btn-sm" type="button">★ Load Best Contrast for This Query</button>
+        </div>
+        <div id="showdown-query-strip" class="query-strip" style="margin-bottom:0;"></div>
+      </div>
+
+      <div id="showdown-grid" class="showdown-grid"></div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: CLEAR DISTINCTIONS & QUADRANT MAP
+         ================================================================ -->
+    <section id="distinctions" class="section">
+      <div class="section-header">
+        <span class="eyebrow">05 · Crystal-Clear Distinctions</span>
+        <h2 class="section-title">The Landscape Map &amp; Master Comparison Matrix</h2>
+        <p class="section-desc">
+          Stop mixing up similarly named acronyms. See where all 12 methods sit on the <strong>Complexity vs. Reasoning Power</strong> map, filter the master table, and review quick "Spot the Difference" cards.
+        </p>
+      </div>
+
+      <!-- Visual 2D Quadrant + Quick Takeaways -->
+      <div class="grid-2" style="margin-bottom:20px;align-items:start;">
+        <div style="display:grid;gap:16px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:14px;">2D Map: Complexity vs. Reasoning Accuracy</strong>
+              <span style="font-size:11.5px;color:var(--text-dim);">Click any dot to inspect in Explorer</span>
+            </div>
+            <div id="quadrant-box"></div>
+          </div>
+          <div class="card">
+            <strong style="font-size:14px;display:block;margin-bottom:8px;">How Engineers Grade RAG (The 4 RAGAS Metrics)</strong>
+            <div class="grid-2" style="gap:10px;">
+              <div class="card-subtle" style="padding:10px 12px;">
+                <strong style="font-size:12.5px;color:var(--primary);">Context Precision</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Did the retriever rank signal above noise? (Improved by Rerankers &amp; CRAG)</div>
+              </div>
+              <div class="card-subtle" style="padding:10px 12px;">
+                <strong style="font-size:12.5px;color:var(--violet);">Context Recall</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Did it find ALL needed hops like C2a + C3a? (Improved by Graph &amp; Agentic RAG)</div>
+              </div>
+              <div class="card-subtle" style="padding:10px 12px;">
+                <strong style="font-size:12.5px;color:var(--success);">Faithfulness</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Is every sentence backed by retrieved docs? (Audited by Self-RAG)</div>
+              </div>
+              <div class="card-subtle" style="padding:10px 12px;">
+                <strong style="font-size:12.5px;color:var(--warning);">Answer Relevance</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Did the final response actually answer the user's intent directly?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14px;display:block;margin-bottom:10px;">Spot the Difference — Commonly Confused Pairs</strong>
+          <div id="spot-diff-list" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Filterable Master Table -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <strong style="font-size:14px;">All 12 Methods at a Glance</strong>
+        <div id="matrix-filters" class="toggle-tabs">
+          <button class="toggle-tab active" data-era-filter="all" type="button">All (12)</button>
+          <button class="toggle-tab" data-era-filter="Era 1" type="button">Standard</button>
+          <button class="toggle-tab" data-era-filter="Era 2" type="button">Refined</button>
+          <button class="toggle-tab" data-era-filter="Era 3" type="button">Routing &amp; Trees</button>
+          <button class="toggle-tab" data-era-filter="Era 4" type="button">2025–26 Frontier</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Era</th>
+              <th>Core Mechanism</th>
+              <th>Latency &amp; Cost</th>
+              <th>Best Suited For</th>
+              <th>Main Bottleneck</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: ASPIRANT'S LEARNING ROADMAP & DECISION WIZARD
+         ================================================================ -->
+    <section id="roadmap" class="section">
+      <div class="section-header">
+        <span class="eyebrow">06 · Your Learning Roadmap</span>
+        <h2 class="section-title">From First Prototype to 2026 Production Architect</h2>
+        <p class="section-desc">
+          Don't try to implement GraphRAG and RL Search-R1 on day one. Follow this 5-stage roadmap (check off stages as you master them) and use the quick selector to pick the right stack for your project.
+        </p>
+      </div>
+
+      <!-- Interactive Decision Wizard -->
+      <div class="card" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <strong style="font-size:15px;">Quick Decision Wizard: "Which RAG Should I Build?"</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);">Toggle your project constraints to see the recommended 2026 architecture.</div>
+          </div>
+          <span class="pill pill-emerald">Interactive Selector</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="card-subtle">
+            <label for="wiz-data" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">1. What does your data look like?</label>
+            <select id="wiz-data" class="btn" style="width:100%;justify-content:space-between;">
+              <option value="small-static">Small &amp; rarely changes (&lt;100k tokens, policies/FAQ)</option>
+              <option value="text-docs" selected>Thousands of changing text/markdown/HTML docs</option>
+              <option value="connected">Deeply interconnected entities &amp; multi-hop clues</option>
+              <option value="visual-pdf">Chart-heavy PDFs, tables, diagrams, slides</option>
+            </select>
+          </div>
+          <div class="card-subtle">
+            <label for="wiz-query" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">2. Hardest question type users ask?</label>
+            <select id="wiz-query" class="btn" style="width:100%;">
+              <option value="single">Direct facts &amp; exact codes (ERR-409)</option>
+              <option value="multihop">Multi-step research &amp; cross-doc synthesis</option>
+              <option value="fresh">May require live web fallback if missing internally</option>
+              <option value="global">High-level summaries across the whole corpus</option>
+            </select>
+          </div>
+          <div class="card-subtle">
+            <label for="wiz-budget" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">3. Latency &amp; cost budget?</label>
+            <select id="wiz-budget" class="btn" style="width:100%;">
+              <option value="fast">Ultra-fast (&lt;300ms) &amp; low cost</option>
+              <option value="balanced" selected>Balanced (~0.5s–1.5s production SLA)</option>
+              <option value="accuracy">Max accuracy (research agent, 2s–10s OK)</option>
+            </select>
+          </div>
+        </div>
+        <div id="wizard-result" class="card-subtle" style="border-color:var(--primary);background:var(--primary-soft);"></div>
+      </div>
+
+      <!-- 5-Stage Roadmap -->
+      <div id="roadmap-list" class="roadmap-list"></div>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./diagrams.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
