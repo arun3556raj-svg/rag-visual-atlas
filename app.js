@@ -543,7 +543,7 @@
           <strong style="font-size:13.5px;">${d.title}</strong>
           <span class="pill pill-violet" style="font-size:10.5px;">${d.tag}</span>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+        <div class="spot-pair-grid">
           <div><strong style="color:var(--text);">${d.leftName}:</strong> ${d.leftDesc}</div>
           <div><strong style="color:var(--text);">${d.rightName}:</strong> ${d.rightDesc}</div>
         </div>
